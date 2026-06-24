@@ -44,6 +44,13 @@ impl Builder {
         self
     }
 
+    /// Sets the analytics backend URL. Shorthand for setting
+    /// `InitOptions.host` via [`with_options`](Self::with_options).
+    pub fn with_host(mut self, host: impl Into<String>) -> Self {
+        self.options.host = Some(host.into());
+        self
+    }
+
     /// Sets a custom panic hook.
     pub fn with_panic_hook(mut self, hook: PanicHook) -> Self {
         self.panic_hook = Some(hook);

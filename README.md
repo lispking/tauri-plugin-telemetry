@@ -10,7 +10,7 @@ Add the Rust crate to `src-tauri/Cargo.toml`:
 
 ```toml
 [dependencies]
-tauri-plugin-telemetry = "0.1.0"
+tauri-plugin-telemetry = "0.1.1"
 ```
 
 ```toml
@@ -30,23 +30,48 @@ npm add https://github.com/lispking/tauri-plugin-telemetry
 
 ## Usage
 
-Register the plugin with Tauri, pointing it at your analytics backend via
-`InitOptions.host`:
+Register the plugin with Tauri:
 
 `src-tauri/src/main.rs`
 
 ```rust
-use tauri_plugin_telemetry::{Builder, InitOptions};
+fn main() {
+    tauri::Builder::default()
+        .plugin(tauri_plugin_telemetry::init("APP_KEY"))
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
+}
+```
 
-#[tokio::main]
-async fn main() {
+If you need to point the plugin at your own backend, use `Builder::with_host`:
+
+```rust
+fn main() {
+    tauri::Builder::default()
+        .plugin(tauri_plugin_telemetry::Builder::new("APP_KEY")
+            .with_host("https://analytics.myapp.com")
+            .build())
+        .run(tauri::generate_context!())
+        .expect("error while running tauri application");
+}
+```
+
+For full control over all options, use `with_options`:
+
+```rust
+use tauri_plugin_telemetry::{Builder, InitOptions};
+use std::time::Duration;
+
+fn main() {
     let opts = InitOptions {
-        host: Some("https://analytics.myapp.com".into()), // your backend
+        host: Some("https://analytics.myapp.com".into()),
+        flush_interval: Some(Duration::from_secs(30)),
+        api_path: Some("/ingest".into()),
         ..Default::default()
     };
 
     tauri::Builder::default()
-        .plugin(Builder::new("my-app-key-123").with_options(opts).build())
+        .plugin(Builder::new("APP_KEY").with_options(opts).build())
         .run(tauri::generate_context!())
         .expect("error while running tauri application");
 }
@@ -57,12 +82,11 @@ Then add `telemetry:allow-track-event` to your Access Control List.
 Send events from Rust via the `EventTracker` trait:
 
 ```rust
-use tauri_plugin_telemetry::EventTracker;
+use tauri_plugin_telemetry::{init, EventTracker};
 
-#[tokio::main]
-async fn main() {
+fn main() {
     tauri::Builder::default()
-        .plugin(/* ...as above... */)
+        .plugin(init("APP_KEY"))
         .setup(|app| {
             app.track_event("app_started", None);
             Ok(())
@@ -135,26 +159,31 @@ For AI/LLM integration instructions, see [llms.txt](./llms.txt)
 
 ## Using a custom backend (self-hosting)
 
-The plugin can point at any backend that implements its ingest protocol. The
-relevant `InitOptions` fields:
+The plugin can point at any backend that implements its ingest protocol.
+
+For most cases, `with_host` is enough:
+
+```rust
+tauri_plugin_telemetry::Builder::new("APP_KEY")
+    .with_host("https://analytics.myapp.com")
+    .build()
+```
+
+All available options (with their defaults):
 
 ```rust
 use tauri_plugin_telemetry::{Builder, InitOptions};
 
 let opts = InitOptions {
-    // Your analytics backend base URL. Required to enable tracking.
-    host: Some("https://analytics.myapp.com".into()),
-    // All of the following are optional and default to the values shown.
-    api_path: Some("/v1/events".into()),          // default: /v1/events
-    app_key_header: Some("App-Key".into()),        // default: App-Key
-    sdk_name: Some("myapp@1.0.0".into()),          // default: <crate>@<version>
+    host: Some("https://analytics.myapp.com".into()),   // required
+    api_path: Some("/v1/events".into()),                 // default: /v1/events
+    app_key_header: Some("App-Key".into()),              // default: App-Key
+    sdk_name: Some("myapp@1.0.0".into()),                // default: <crate>@<version>
+    flush_interval: Some(Duration::from_secs(60)),       // default: 60s release / 2s debug
     ..Default::default()
 };
 
-tauri::Builder::default()
-    .plugin(Builder::new("my-app-key-123").with_options(opts).build())
-    .run(tauri::generate_context!())
-    .expect("error while running tauri application");
+Builder::new("APP_KEY").with_options(opts).build()
 ```
 
 Inspired by the [Aptabase](https://aptabase.com/) analytics platform, which is a great option if you don't want to self-host.

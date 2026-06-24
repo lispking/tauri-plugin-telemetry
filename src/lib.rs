@@ -12,7 +12,15 @@ use std::time::Duration;
 pub use builder::{Builder, PanicHook};
 use client::TelemetryClient;
 use serde_json::Value;
-use tauri::{App, AppHandle, Manager, Window};
+use tauri::{App, AppHandle, Manager, Runtime, Window};
+
+/// Shorthand for `Builder::new(app_key).build()`.
+///
+/// For full control over `InitOptions` or a custom panic hook, use
+/// [`Builder`] directly.
+pub fn init<R: Runtime>(app_key: &str) -> tauri::plugin::TauriPlugin<R> {
+    Builder::new(app_key).build()
+}
 
 /// Options for customizing the analytics backend the plugin talks to.
 ///
