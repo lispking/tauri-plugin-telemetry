@@ -1,0 +1,18 @@
+{
+  "compilerOptions": {
+    "target": "ES2025",
+    "strict": true,
+    "allowJs": true,
+    "esModuleInterop": true,
+    "ignoreDeprecations": "6.0",
+    "baseUrl": ".",
+    "paths": {
+      "types": ["@types"]
+    },
+    "declaration": true,
+    "declarationDir": "../webview-dist",
+    "outDir": "../webview-dist",
+    "rootDir": "./"
+  },
+  "include": ["./"]
+}

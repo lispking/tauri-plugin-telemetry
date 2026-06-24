@@ -1,0 +1,27 @@
+[package]
+name = "tauri-plugin-telemetry"
+version = "0.1.0"
+license = "MIT"
+description = "Backend-agnostic analytics/telemetry plugin for Tauri v2 apps, with a reference Hono + Supabase backend."
+authors = ["lispking"]
+edition = "2024"
+readme = "README.md"
+repository = "https://github.com/lispking/tauri-plugin-telemetry"
+exclude = ["/examples", "/webview-dist", "/webview-src", "/node_modules"]
+links = "tauri-plugin-telemetry"
+
+[dependencies]
+tauri = "2.8.4"
+tokio = "1.47.1"
+futures = "0.3.31"
+serde = "1.0.219"
+serde_json = "1.0.140"
+reqwest = { version = "0.13.4", features = ["json"] }
+time = { version = "0.3.41", features = ["formatting"] }
+os_info = "3.12.0"
+rand = "0.10.1"
+log = "0.4.27"
+sys-locale = "0.3.2"
+
+[build-dependencies]
+tauri-plugin = { version = "2.2.0", features = ["build"] }

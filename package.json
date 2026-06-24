@@ -1,0 +1,42 @@
+{
+  "name": "@telemetry/tauri",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "description": "Backend-agnostic analytics/telemetry plugin for Tauri v2 apps. Redirect events to any backend.",
+  "author": "Guilherme Oenning",
+  "browser": "webview-dist/index.js",
+  "main": "webview-dist/index.js",
+  "types": "webview-dist/index.d.ts",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lispking/tauri-plugin-telemetry.git"
+  },
+  "bugs": {
+    "url": "https://github.com/lispking/tauri-plugin-telemetry/issues"
+  },
+  "homepage": "https://github.com/lispking/tauri-plugin-telemetry",
+  "scripts": {
+    "build": "rollup -c ./webview-src/rollup.config.js",
+    "watch": "rollup -c ./webview-src/rollup.config.js -w",
+    "prepublishOnly": "npm run build",
+    "pretest": "npm run build"
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "webview-dist",
+    "package.json"
+  ],
+  "devDependencies": {
+    "@rollup/plugin-node-resolve": "^16.0.3",
+    "@rollup/plugin-typescript": "^12.3.0",
+    "@rollup/plugin-terser": "^1.0.0",
+    "rollup": "^4.62.2",
+    "typescript": "^6.0.3"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.11.1",
+    "tslib": "^2.8.1"
+  }
+}
