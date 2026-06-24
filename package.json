@@ -1,9 +1,20 @@
 {
-  "name": "@telemetry/tauri",
-  "version": "0.1.0",
+  "name": "tauri-plugin-telemetry",
+  "version": "0.1.1",
   "private": false,
+  "publishConfig": {
+    "access": "public"
+  },
   "type": "module",
   "description": "Backend-agnostic analytics/telemetry plugin for Tauri v2 apps. Redirect events to any backend.",
+  "license": "MIT",
+  "keywords": [
+    "tauri",
+    "tauri-plugin",
+    "telemetry",
+    "analytics",
+    "tracking"
+  ],
   "author": "Guilherme Oenning",
   "browser": "webview-dist/index.js",
   "main": "webview-dist/index.js",

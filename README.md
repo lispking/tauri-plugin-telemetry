@@ -21,7 +21,7 @@ tauri-plugin-telemetry = { git = "https://github.com/lispking/tauri-plugin-telem
 Install the JavaScript guest bindings with your preferred package manager:
 
 ```bash
-npm add @telemetry/tauri
+npm add tauri-plugin-telemetry
 ```
 
 ```bash
@@ -82,7 +82,7 @@ async fn main() {
 The `trackEvent` function is also available through the JavaScript guest bindings:
 
 ```js
-import { trackEvent } from "@telemetry/tauri";
+import { trackEvent } from "tauri-plugin-telemetry";
 
 trackEvent("save_settings") // An event with no properties
 trackEvent("screen_view", { name: "Settings" }) // An event with a custom property
