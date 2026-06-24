@@ -4,9 +4,6 @@ A backend-agnostic analytics/telemetry plugin for Tauri v2 apps. Send events to
 **any** backend that implements the ingest protocol — point the plugin at your
 own backend with `InitOptions.host`.
 
-> This project was originally a fork of the lispking Tauri plugin. It has been
-> generalized so the analytics backend is fully user-configurable.
-
 ## Install
 
 Add the Rust crate to `src-tauri/Cargo.toml`:

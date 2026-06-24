@@ -179,7 +179,7 @@ backend deviates from the defaults).
 ## Platform Notes
 
 - Requires Tauri v2 (2.x)
-- Rust edition 2021, MSRV 1.70
+- Rust edition 2024
 - The `EventTracker` trait is implemented for `App`, `AppHandle`, and `Window`
 - The JS `trackEvent` is async but you don't need to await it
 - A custom panic hook can be set via `Builder::with_panic_hook()` to track crashes
