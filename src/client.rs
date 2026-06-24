@@ -41,10 +41,14 @@ impl TelemetryClient {
     }
 
     /// Starts the event dispatcher loop.
+    ///
+    /// This must be spawned on the Tauri-managed async runtime, not via a bare
+    /// `tokio::spawn`, since the calling thread (the Tauri `setup` hook) is not
+    /// guaranteed to be running inside a Tokio runtime context.
     pub(crate) fn start_polling(&self, interval: Duration) {
         let dispatcher = self.dispatcher.clone();
 
-        tokio::spawn(async move {
+        tauri::async_runtime::spawn(async move {
             loop {
                 tokio::time::sleep(interval).await;
                 dispatcher.flush().await;

@@ -1,6 +1,6 @@
 [package]
 name = "tauri-plugin-telemetry"
-version = "0.1.1"
+version = "0.1.2"
 license = "MIT"
 description = "Backend-agnostic analytics/telemetry plugin for Tauri v2 apps, with a reference Hono + Supabase backend."
 authors = ["lispking"]
