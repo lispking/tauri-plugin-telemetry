@@ -13,7 +13,6 @@ links = "tauri-plugin-telemetry"
 [dependencies]
 tauri = "2.8.4"
 tokio = "1.47.1"
-futures = "0.3.31"
 serde = "1.0.219"
 serde_json = "1.0.140"
 reqwest = { version = "0.13.4", features = ["json"] }

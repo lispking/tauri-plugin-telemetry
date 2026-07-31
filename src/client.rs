@@ -104,8 +104,13 @@ impl TelemetryClient {
     }
 
     /// Flushes the event queue, blocking the current thread.
+    ///
+    /// Uses the Tauri-managed Tokio runtime so `reqwest` has a reactor
+    /// available. A bare `futures::executor::block_on` panics with "there is
+    /// no reactor running" when called from a thread without a Tokio runtime
+    /// context, e.g. on `RunEvent::Exit`.
     pub fn flush_blocking(&self) {
-        futures::executor::block_on(async {
+        tauri::async_runtime::block_on(async {
             self.flush().await;
         });
     }
