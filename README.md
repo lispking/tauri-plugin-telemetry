@@ -10,7 +10,7 @@ Add the Rust crate to `src-tauri/Cargo.toml`:
 
 ```toml
 [dependencies]
-tauri-plugin-telemetry = "0.1.1"
+tauri-plugin-telemetry = "0.1.3"
 ```
 
 ```toml
